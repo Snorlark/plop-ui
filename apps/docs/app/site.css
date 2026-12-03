@@ -362,10 +362,15 @@ html[data-peel-run] .page-peel-fx * { animation-play-state: running; }
   display: flex; flex-direction: column; gap: 8px; padding: 20px 22px 24px; color: var(--plop-ink-text);
   clip-path: polygon(0 0,100% 0,100% calc(100% - 7px),94% 100%,86% calc(100% - 6px),76% 100%,66% calc(100% - 6px),56% 100%,46% calc(100% - 7px),36% 100%,26% calc(100% - 6px),16% 100%,7% calc(100% - 5px),0 100%);
 }
-.doc-dodont > div > span:first-child { font-style: italic; font-weight: 700; font-size: 17px; text-transform: uppercase; letter-spacing: .04em; }
-.doc-dodont > div > span:last-child { font-size: 18px; }
+.doc-dodont__label { display: inline-flex; align-items: center; gap: 6px; font-style: italic; font-weight: 700; font-size: 17px; text-transform: uppercase; letter-spacing: .04em; }
+.doc-dodont__text { font-size: 18px; }
 .doc-dodont__do { background: var(--plop-mint); transform: rotate(-.6deg); }
 .doc-dodont__dont { background: var(--plop-bubblegum); transform: rotate(.6deg); }
+/* A drawing of the rule above the sentence. The Don't one has a dashed frame, so the two differ by more than color. */
+.doc-dodont__example { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; min-height: 108px; margin: 2px 0 6px; padding: 30px 12px 18px; background: var(--plop-paper); border: 2.5px solid var(--plop-ink); border-radius: 12px 9px 13px 10px / 10px 13px 9px 12px; pointer-events: none; }
+.doc-dodont__example--dont { border-style: dashed; }
+.doc-dodont__row { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px; }
+.doc-dodont__stack { display: grid; justify-items: start; gap: 12px; }
 /* Lists of notes (accessibility on component pages) use the column's full width; short lines left most of it empty. */
 .doc-list { margin: 0; padding-left: 24px; display: flex; flex-direction: column; gap: 8px; font-size: 18px; color: var(--site-text); }
 .doc-main.content .doc-list li { max-width: none; }

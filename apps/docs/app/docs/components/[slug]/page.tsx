@@ -5,6 +5,8 @@ import { notFound } from "next/navigation";
 import { PropsTable } from "../../../_components/PropsTable";
 import { LoadingShowcase } from "../../../_kit/LoadingShowcase";
 import { githubProfile } from "../../../_site/contributors";
+import { DoDont } from "../../../_site/DoDont";
+import { DO_DONT_EXAMPLES } from "../../../_site/dodont-examples";
 import { ExampleTabs } from "../../../_site/ExampleTabs";
 import { COMPONENT_DOCS } from "../../../_site/registry";
 import { pageMeta } from "../../../_site/meta";
@@ -93,16 +95,7 @@ export default async function ComponentPage({ params }: { params: Promise<{ slug
           ))}
 
       <h2 className="doc-h2">Use it well</h2>
-      <div className="doc-dodont">
-        <div className="doc-dodont__do">
-          <span>Do</span>
-          <span>{doc.do}</span>
-        </div>
-        <div className="doc-dodont__dont">
-          <span>Don&apos;t</span>
-          <span>{doc.dont}</span>
-        </div>
-      </div>
+      <DoDont doText={doc.do} dontText={doc.dont} example={DO_DONT_EXAMPLES[slug]} />
 
       <h2 className="doc-h2">Accessibility</h2>
       <ul className="doc-list">
