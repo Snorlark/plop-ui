@@ -2,8 +2,9 @@
 // i.e. if the JS pass and the CSS pass ever disagree on generated CSS Module names.
 import { readFileSync, readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
+import { fileURLToPath } from "node:url";
 
-const dist = new URL("../dist", import.meta.url).pathname;
+const dist = fileURLToPath(new URL("../dist", import.meta.url));
 const css = readFileSync(join(dist, "styles.css"), "utf8");
 const missing = [];
 (function walk(dir) {
