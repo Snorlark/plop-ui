@@ -14,6 +14,8 @@ const out = join(here, "../app/_generated/props.json");
 
 const COMPONENTS = {
   PlopProvider: "PlopProviderProps",
+  Accordion: "AccordionProps",
+  AccordionItem: "AccordionItemProps",
   Pagination: "PaginationProps",
   Slider: "SliderProps",
   NumberStepper: "NumberStepperProps",

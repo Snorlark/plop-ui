@@ -7,6 +7,8 @@ import { BuddyDemo } from "./BuddyDemo";
 import { MenuDemo, SelectDemo } from "./DropdownDemo";
 import { SearchDemo } from "./SearchDemo";
 import {
+  Accordion,
+  AccordionItem,
   Slider,
   NumberStepper,
   Breadcrumb,
@@ -48,6 +50,16 @@ import { ButtonBursts, ButtonHero, ButtonVariants, Checkboxes, IconButtons, Swit
 
 /** Live demos for the generic component pages (app/docs/components/[slug]). */
 const DEMOS: Record<string, () => ReactNode> = {
+  accordion: () => (
+    <Accordion defaultValue={["install"]} style={{ width: "100%", maxWidth: 560 }}>
+      <AccordionItem value="install" summary="How do I install it?">
+        Run <code>pnpm add @plop-ui/react</code> to add PlopUI to a React 19 project.
+      </AccordionItem>
+      <AccordionItem value="license" summary="What is the license?">
+        PlopUI uses the MIT License.
+      </AccordionItem>
+    </Accordion>
+  ),
   pagination: () => (
     <div className="stack" style={{ gap: 32, width: "100%" }}>
       <PaginationDemo />

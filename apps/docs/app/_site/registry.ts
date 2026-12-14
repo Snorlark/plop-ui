@@ -21,6 +21,40 @@ const AA = "WCAG AA";
 const V01 = "Since v0.1";
 
 export const COMPONENT_DOCS: Record<string, ComponentDoc> = {
+  accordion: {
+    title: "Accordion",
+    group: "Display",
+    badges: ["Client component", AA],
+    lede: "Fold related content into paper flaps with a hand-drawn chevron. Native disclosures keep answers available in the page and work before JavaScript loads.",
+    code: `import { Accordion, AccordionItem } from "@plop-ui/react";
+
+<Accordion type="single" defaultValue={["install"]}>
+  <AccordionItem value="install" summary="How do I install it?">
+    Run pnpm add @plop-ui/react.
+  </AccordionItem>
+  <AccordionItem value="license" summary="What is the license?">
+    PlopUI uses the MIT License.
+  </AccordionItem>
+</Accordion>
+
+// In a client component, control the open items with useState<string[]>([]).
+<Accordion type="multiple" value={openItems} onValueChange={setOpenItems}>
+  <AccordionItem value="install" summary="How do I install it?">
+    Run pnpm add @plop-ui/react.
+  </AccordionItem>
+  <AccordionItem value="license" summary="What is the license?">
+    PlopUI uses the MIT License.
+  </AccordionItem>
+</Accordion>`,
+    tables: [{ of: "Accordion", inheritedFrom: "<div>" }, { of: "AccordionItem", inheritedFrom: "<details>" }],
+    do: "Use short, specific questions or headings. Choose multiple mode when readers may want to compare answers side by side.",
+    dont: "Hide information readers need immediately or put a link or button inside a summary. Put actions in the panel body.",
+    a11y: [
+      "Tab moves between summaries and any focusable content in open panels. Enter or Space toggles the focused summary.",
+      "The native details and summary elements expose the open state to assistive technology. Compatible browsers reveal folded text from Find in Page.",
+      "Panels animate open where the browser supports intrinsic size interpolation. Reduced motion makes the panel and chevron switch instantly.",
+    ],
+  },
   pagination: {
     title: "Pagination",
     group: "Navigation",
