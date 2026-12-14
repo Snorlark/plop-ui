@@ -1,5 +1,11 @@
 # @plop-ui/react
 
+## 0.17.0
+
+### Minor Changes
+
+- 679f3b4: Add Dialog, a native modal with an alert-dialog variant, accessible title and description, focus restoration, and an opacity-only entrance in reduced motion.
+
 ## 0.16.0
 
 ### Minor Changes
