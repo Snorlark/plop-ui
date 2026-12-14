@@ -1,0 +1,63 @@
+.root {
+  box-sizing: border-box;
+  inline-size: min(28rem, calc(100% - 2rem));
+  max-block-size: calc(100% - 2rem);
+  padding: clamp(18px, 5vw, 28px);
+  border: var(--plop-stroke) solid var(--plop-ink);
+  border-radius: var(--plop-radius-box);
+  background: var(--plop-paper);
+  box-shadow: 5px 7px 0 var(--plop-shadow-strong);
+  color: var(--plop-ink-text);
+  font-family: var(--plop-font-body);
+  font-size: var(--plop-text-body);
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+  overscroll-behavior: contain;
+}
+
+.root::backdrop {
+  background: color-mix(in srgb, var(--plop-ink-text) 48%, transparent);
+  animation: fade-in var(--plop-duration-spring) var(--plop-ease-squish);
+}
+
+.root[open] {
+  animation: paper-slap var(--plop-duration-spring) var(--plop-ease-squish);
+}
+
+.title {
+  margin: 0;
+  color: var(--plop-ink);
+  font-family: var(--plop-font-letter);
+  font-size: var(--plop-text-lg);
+  font-style: italic;
+  font-weight: var(--plop-weight-heading);
+  line-height: 1.2;
+}
+
+.description { margin: 10px 0 0; }
+.body { margin-block-start: 16px; }
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-block-start: 20px;
+}
+
+@keyframes paper-slap {
+  from { opacity: 0; transform: translateY(-24px) rotate(-7deg) scale(1.1); }
+  70% { transform: translateY(2px) rotate(1deg) scale(0.99); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .root[open]:not([data-plop-motion="full"] *) { animation-name: fade-in; }
+}
+
+.root[open]:where([data-plop-motion="reduce"] *) { animation-name: fade-in; }

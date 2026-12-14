@@ -1,6 +1,6 @@
 "use client";
 
-import { Buddy, Button, PlopProvider, seededTilt, Select, toast, useHaptics, useSound } from "@plop-ui/react";
+import { Buddy, Button, Dialog, PlopProvider, seededTilt, Select, toast, useHaptics, useSound } from "@plop-ui/react";
 import { surfaceNames, surfaces, type SurfaceName } from "@plop-ui/tokens";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type KeyboardEvent, type PointerEvent } from "react";
 import { getPass, getServerPass, subscribe } from "../_site/pass";
@@ -62,6 +62,9 @@ export function StickerBoard() {
   const setPaper = (p: SurfaceName) => setBoard((b) => ({ ...b, paper: p }));
   const [selected, setSelected] = useState<string | null>(null);
   const [shelf, setShelf] = useState(SHELVES[0]!.id);
+  const [clearOpen, setClearOpen] = useState(false);
+  const clearButton = useRef<HTMLButtonElement>(null);
+  const undoButton = useRef<HTMLButtonElement>(null);
   const board = useRef<HTMLDivElement>(null);
   const tool = useRef<HTMLDivElement>(null);
   const counter = useRef(0);
@@ -156,6 +159,7 @@ export function StickerBoard() {
   };
 
   const clear = () => {
+    setClearOpen(false);
     setItems([]);
     setSelected(null);
     toast("Board cleared. Undo brings it back.");
@@ -229,11 +233,10 @@ export function StickerBoard() {
     swallow.current = true;
   };
 
-  // Undo and redo anywhere on the page while the board tool is open (after Clear, focus is on <body>),
-  // except in a text field, where they belong to the text.
+  // Keep board shortcuts off while the confirmation is open. In text fields, undo belongs to the text.
   useEffect(() => {
     const onKey = (e: globalThis.KeyboardEvent) => {
-      if (!(e.metaKey || e.ctrlKey) || !["z", "Z", "y"].includes(e.key)) return;
+      if (clearOpen || !(e.metaKey || e.ctrlKey) || !["z", "Z", "y"].includes(e.key)) return;
       const t = e.target as HTMLElement | null;
       if (t?.closest("input:not([type=range]):not([type=radio]):not([type=checkbox]), textarea, select, [contenteditable]")) return;
       e.preventDefault();
@@ -242,7 +245,7 @@ export function StickerBoard() {
     };
     document.addEventListener("keydown", onKey);
     return () => document.removeEventListener("keydown", onKey);
-  }, [undo, redo]);
+  }, [clearOpen, undo, redo]);
 
   /* ---- keyboard: the board is one tab stop; arrows move, Delete peels, N picks the next ---- */
   const onBoardKey = (e: KeyboardEvent<HTMLDivElement>) => {
@@ -273,7 +276,7 @@ export function StickerBoard() {
     <div ref={tool} className={styles.boardTool}>
       {/* 1. Toolbar: undo first, then the paper and roundness, then taking the board away */}
       <div className={styles.toolbar} role="toolbar" aria-label="Board tools">
-        <Button size="sm" variant="plain" onClick={undo} disabled={!history.canUndo}>
+        <Button ref={undoButton} size="sm" variant="plain" onClick={undo} disabled={!history.canUndo}>
           Undo
         </Button>
         <Button size="sm" variant="plain" onClick={redo} disabled={!history.canRedo}>
@@ -295,10 +298,25 @@ export function StickerBoard() {
         <Button size="sm" variant="mustard" aria-label="Copy board code" onClick={() => copy(boardCode(items, paper, current.roundness), "Board code")} disabled={!items.length}>
           Copy
         </Button>
-        <Button size="sm" variant="tomato" onClick={clear} disabled={!items.length}>
+        <Button ref={clearButton} size="sm" variant="tomato" aria-haspopup="dialog" onClick={() => setClearOpen(true)} disabled={!items.length}>
           Clear
         </Button>
       </div>
+
+      <Dialog
+        open={clearOpen}
+        onOpenChange={setClearOpen}
+        variant="alert"
+        title="Clear board?"
+        description="This removes every sticker from your board. You can bring them back with Undo."
+        returnFocusRef={items.length ? clearButton : undoButton}
+        actions={
+          <>
+            <Button size="sm" variant="plain" onClick={() => setClearOpen(false)}>Cancel</Button>
+            <Button size="sm" variant="tomato" onClick={clear}>Clear board</Button>
+          </>
+        }
+      />
 
       {/* 2. The board */}
       <section className={styles.boardCol} aria-labelledby="board-h">

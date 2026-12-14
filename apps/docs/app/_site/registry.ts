@@ -21,6 +21,55 @@ const AA = "WCAG AA";
 const V01 = "Since v0.1";
 
 export const COMPONENT_DOCS: Record<string, ComponentDoc> = {
+  dialog: {
+    title: "Dialog",
+    group: "Feedback",
+    badges: ["Client component", AA],
+    lede: "A sheet of paper that lands over the page. A native modal keeps focus inside, dims the surface, and hands focus back when it closes.",
+    code: `"use client";
+
+import { useRef, useState } from "react";
+import { Button, Dialog } from "@plop-ui/react";
+
+export function DeleteSketch({ onDelete }) {
+  const [open, setOpen] = useState(false);
+  const trigger = useRef(null);
+
+  return (
+    <>
+      <Button ref={trigger} aria-haspopup="dialog" onClick={() => setOpen(true)}>
+        Delete sketch
+      </Button>
+      <Dialog
+        open={open}
+        onOpenChange={setOpen}
+        returnFocusRef={trigger}
+        variant="alert"
+        title="Delete this sketch?"
+        description="This will delete the sketch from your notebook."
+        actions={
+          <>
+            <Button variant="plain" onClick={() => setOpen(false)}>Cancel</Button>
+            <Button variant="tomato" onClick={() => {
+              setOpen(false);
+              onDelete();
+            }}>Delete sketch</Button>
+          </>
+        }
+      />
+    </>
+  );
+}`,
+    tables: [{ of: "Dialog" }],
+    do: "Use a short title and place the least destructive action first in a confirmation. Keep the dialog mounted and toggle open.",
+    dont: "Use an alert dialog for optional information or put focus on Delete when the confirmation opens.",
+    a11y: [
+      "The browser moves focus into the native modal and makes the page behind it inert. Tab and Shift+Tab move between available controls, and Escape requests dismissal.",
+      "The heading supplies the accessible name. A brief description is announced with it. Use alert for an important message that needs an immediate response.",
+      "Pass initialFocusRef when a specific element should receive focus. If the trigger disappears or becomes disabled on confirmation, use returnFocusRef to direct focus to a remaining control.",
+      "The paper moves as it appears and uses an opacity-only fade when reduced motion is enabled.",
+    ],
+  },
   accordion: {
     title: "Accordion",
     group: "Display",

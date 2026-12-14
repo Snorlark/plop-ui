@@ -43,16 +43,40 @@ test.describe("sticker board", () => {
     await expect.poll(() => count(page)).toBe(1);
   });
 
-  test("clear is undoable", async ({ page }) => {
+  test("Clear prompts before changing the board and confirms as one undo step", async ({ page }) => {
     await fresh(page);
     await page.getByRole("button", { name: "Add Button", exact: true }).click();
     await page.getByRole("button", { name: "Add IconButton", exact: true }).click();
     await expect.poll(() => count(page)).toBe(2);
-    await page.getByRole("button", { name: "Clear", exact: true }).click();
+
+    const trigger = page.getByRole("button", { name: "Clear", exact: true });
+    const confirmation = page.getByRole("alertdialog", { name: "Clear board?" });
+    const undo = page.getByRole("button", { name: "Undo", exact: true });
+    const cancel = confirmation.getByRole("button", { name: "Cancel" });
+    await trigger.focus();
+    await page.keyboard.press("Enter");
+    await expect(confirmation).toBeVisible();
+    await expect(cancel).toBeFocused();
+    await expect(confirmation).toHaveAccessibleDescription(/Undo/);
+    await page.keyboard.press("ControlOrMeta+z");
+    await page.keyboard.press("Escape");
+    await expect(confirmation).toBeHidden();
+    await expect(trigger).toBeFocused();
+    await expect.poll(() => count(page)).toBe(2);
+
+    await trigger.click();
+    await cancel.click();
+    await expect(trigger).toBeFocused();
+    await expect.poll(() => count(page)).toBe(2);
+
+    await trigger.click();
+    await confirmation.getByRole("button", { name: "Clear board" }).click();
+    await expect(confirmation).toBeHidden();
     await expect.poll(() => count(page)).toBe(0);
-    // The toast and its screen-reader announcement both carry the words.
+    await expect(trigger).toBeDisabled();
+    await expect(undo).toBeFocused();
     await expect(page.getByText("Board cleared. Undo brings it back.").first()).toBeVisible();
-    await page.getByRole("button", { name: "Undo", exact: true }).click();
+    await undo.click();
     await expect.poll(() => count(page)).toBe(2);
   });
 
@@ -470,6 +494,7 @@ test.describe("review fixes", () => {
     await page.keyboard.press("ControlOrMeta+z");
     await expect.poll(() => count(page)).toBe(1);
     await page.getByRole("button", { name: "Clear", exact: true }).click();
+    await page.getByRole("alertdialog", { name: "Clear board?" }).getByRole("button", { name: "Clear board" }).click();
     await expect.poll(() => count(page)).toBe(0);
     await page.keyboard.press("ControlOrMeta+z");
     await expect.poll(() => count(page)).toBe(1);
