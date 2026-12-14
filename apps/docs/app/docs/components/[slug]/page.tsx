@@ -68,7 +68,7 @@ export default async function ComponentPage({ params }: { params: Promise<{ slug
       {/* the demo can hold headings (Callout, Card titles): give it an h2 so the outline never skips from h1 to h3 */}
       <h2 className="vh">Live example</h2>
       {slug === "loading" ? <LoadingShowcase /> : <ExampleTabs slug={slug} code={doc.code} />}
-      {slug !== "breadcrumb" && <p className="doc-try">
+      {slug !== "breadcrumb" && slug !== "accordion" && <p className="doc-try">
         Change every prop live in the <Link href={`/playground?c=${slug === "loading" ? "spinner" : slug}`}>playground</Link>.
       </p>}
 

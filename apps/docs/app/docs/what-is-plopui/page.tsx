@@ -1,4 +1,4 @@
-import { Avatar, ButtonLink, Callout, Sheet, StickyNote, Tag, TicketCard, WordSticker, type WordStickerTone } from "@plop-ui/react";
+import { Accordion, AccordionItem, Avatar, ButtonLink, Callout, Sheet, StickyNote, Tag, TicketCard, WordSticker, type WordStickerTone } from "@plop-ui/react";
 import Link from "next/link";
 import { CopyCommand } from "../../_home/CopyCommand";
 import { pageMeta } from "../../_site/meta";
@@ -198,14 +198,13 @@ export default function WhatIsPlopUI() {
 
       <section aria-labelledby="faq" className={styles.section}>
         <h2 id="faq" className="doc-h2">Questions</h2>
-        <div className={styles.faq}>
+        <Accordion className={styles.faq} type="multiple">
           {FAQ.map(({ q, a }) => (
-            <details key={q} className={styles.qa}>
-              <summary>{q}</summary>
+            <AccordionItem key={q} value={q} summary={q}>
               <p>{a}</p>
-            </details>
+            </AccordionItem>
           ))}
-        </div>
+        </Accordion>
         <p className={styles.plopjs}>
           Looking for Plop, the code generator? It lives at{" "}
           <a href="https://plopjs.com" rel="nofollow">

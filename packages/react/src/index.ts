@@ -20,6 +20,7 @@ export { Select, MultiSelect, type SelectProps, type MultiSelectProps, type Sele
 export { Menu, type MenuProps, type MenuItem } from "./Menu/Menu.js";
 export { Buddy, BuddyPeek, BUDDY_CAST, type BuddyProps, type BuddyPeekProps, type BuddyMood, type BuddySize } from "./Buddy/Buddy.js";
 export { Avatar, AvatarStack, AvatarSymbol, type AvatarProps, type AvatarStackProps, type AvatarStatus } from "./Avatar/Avatar.js";
+export { Accordion, AccordionItem, type AccordionProps, type AccordionItemProps } from "./Accordion/Accordion.js";
 export { TicketCard, UnitCard, UnitCardRow, StickyNote, Eta, type TicketCardProps, type UnitCardProps, type StickyNoteProps } from "./Cards/Cards.js";
 export { Tabs, TabList, Tab, TabPanel, type TabsProps, type TabListProps, type TabProps, type TabPanelProps } from "./Tabs/Tabs.js";
 export { Progress, type ProgressProps } from "./Progress/Progress.js";
