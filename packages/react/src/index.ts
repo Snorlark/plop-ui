@@ -27,6 +27,7 @@ export { Progress, type ProgressProps } from "./Progress/Progress.js";
 export { ProgressRing, type ProgressRingProps } from "./Progress/ProgressRing.js";
 export { Skeleton, SkeletonText, type SkeletonProps, type SkeletonTextProps, type SkeletonShape } from "./Skeleton/Skeleton.js";
 export { Callout, type CalloutProps, type CalloutTone } from "./Callout/Callout.js";
+export { Dialog, type DialogProps } from "./Dialog/Dialog.js";
 export { Count, StatusDot, EmptyState, type CountProps, type StatusDotProps } from "./Badge/Badge.js";
 export { Toast, Toaster, type ToastProps, type ToasterProps, type ToastBackdrop } from "./Toast/Toaster.js";
 export { toast, type ToastKind, type ToastOptions } from "./Toast/store.js";

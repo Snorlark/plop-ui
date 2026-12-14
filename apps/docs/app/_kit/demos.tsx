@@ -2,6 +2,7 @@
 
 import { PaginationDemo } from "./PaginationDemo";
 import { CartDemo } from "./CartDemo";
+import { DialogDemo } from "./DialogDemo";
 import { StampCardDemo } from "./StampCardDemo";
 import { BuddyDemo } from "./BuddyDemo";
 import { MenuDemo, SelectDemo } from "./DropdownDemo";
@@ -50,6 +51,12 @@ import { ButtonBursts, ButtonHero, ButtonVariants, Checkboxes, IconButtons, Swit
 
 /** Live demos for the generic component pages (app/docs/components/[slug]). */
 const DEMOS: Record<string, () => ReactNode> = {
+  dialog: () => (
+    <div className="row">
+      <DialogDemo />
+      <DialogDemo alert />
+    </div>
+  ),
   accordion: () => (
     <Accordion defaultValue={["install"]} style={{ width: "100%", maxWidth: 560 }}>
       <AccordionItem value="install" summary="How do I install it?">
